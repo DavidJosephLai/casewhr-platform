@@ -1,3 +1,4 @@
+import { CasewhereLogo } from './CasewhereLogo';
 import { useLanguage } from '../lib/LanguageContext';
 import { getTranslation } from '../lib/translations';
 import { Separator } from './ui/separator';
@@ -35,11 +36,7 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <img 
-                src="/Case Where.png" 
-                className="h-16 w-auto" 
-                alt="Case Where Logo"
-              />
+              <CasewhereLogo height={50} />
               <span className="text-2xl font-bold text-white whitespace-nowrap leading-none">接得準</span>
             </div>
             <p className="text-gray-400 text-sm mb-4">{t.description}</p>

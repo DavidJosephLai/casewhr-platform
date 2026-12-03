@@ -1,3 +1,4 @@
+import { CasewhereLogo } from "./CasewhereLogo";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
@@ -263,11 +264,7 @@ export function Header() {
         <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
           <div className="flex items-center justify-between py-4">
             <button onClick={scrollToTop} className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0">
-              <img 
-                src="/Case Where.png" 
-                className="h-12 w-auto" 
-                alt="Case Where Logo"
-              />
+              <CasewhereLogo height={34} />
               <span className="text-2xl font-bold text-gray-800 whitespace-nowrap leading-none">接得準</span>
             </button>
 
