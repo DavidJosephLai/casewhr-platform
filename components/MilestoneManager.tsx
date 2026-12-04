@@ -9,17 +9,22 @@ import { useLanguage } from '../lib/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { toast } from 'sonner';
-import { formatCurrency } from "../lib/currency";
+import { formatCurrency, type Currency } from "../lib/currency";
 import { CreateMilestoneForm } from "./CreateMilestoneForm";
 import { MilestonePlanReview } from "./MilestonePlanReview";
 import { EditMilestoneForm } from "./EditMilestoneForm";
 
+const resolveCurrency = (currency: string | undefined): Currency => {
+  if (currency === 'USD' || currency === 'TWD' || currency === 'CNY') return currency;
+  return 'TWD';
+};
+
 export interface Milestone {
   id: string;
   proposal_id: string;
-  project_id: string;
-  client_id: string;
-  freelancer_id: string;
+  project_id?: string;
+  client_id?: string;
+  freelancer_id?: string;
   title: string;
   description: string;
   amount: number;
@@ -28,12 +33,26 @@ export interface Milestone {
   status: 'pending' | 'in_progress' | 'submitted' | 'approved' | 'rejected';
   created_at: string;
   updated_at: string;
+  due_date?: string;
   started_at?: string;
   submitted_at?: string;
   approved_at?: string;
   submission_notes?: string;
   deliverable_urls?: string[];
   approval_feedback?: string;
+}
+
+function parseMilestoneStatus(status: string): Milestone['status'] {
+  switch (status) {
+    case 'pending':
+    case 'in_progress':
+    case 'submitted':
+    case 'approved':
+    case 'rejected':
+      return status;
+    default:
+      throw new Error(`Unknown milestone status: ${status}`);
+  }
 }
 
 interface MilestoneManagerProps {
@@ -132,7 +151,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
         console.log('🧪 [MilestoneManager] Dev mode detected, using mock milestones');
         
         // 創建 mock 里程碑數據
-        const mockMilestones = [
+        const mockMilestones: Milestone[] = [
           {
             id: `milestone-${proposalId}-1`,
             proposal_id: proposalId,
@@ -142,7 +161,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
             currency: 'TWD',
             due_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
             status: 'pending',
-            order_index: 1,
+            order: 1,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
           },
@@ -155,7 +174,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
             currency: 'TWD',
             due_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
             status: 'pending',
-            order_index: 2,
+            order: 2,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
           },
@@ -168,7 +187,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
             currency: 'TWD',
             due_date: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString(),
             status: 'pending',
-            order_index: 3,
+            order: 3,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
           },
@@ -203,7 +222,13 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
       }
 
       const data = await response.json();
-      setMilestones(data.milestones || []);
+      const loadedMilestones: Milestone[] = (data.milestones || []).map(
+        (milestone: Omit<Milestone, 'status'> & { status: string }) => ({
+          ...milestone,
+          status: parseMilestoneStatus(milestone.status),
+        })
+      );
+      setMilestones(loadedMilestones);
     } catch (error) {
       console.error('Error loading milestones:', error);
       toast.error(
@@ -665,7 +690,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
                           {text.totalBudget}
                         </div>
                         <div className="text-2xl font-bold">
-                          {formatCurrency(totalAmount, proposalCurrency || 'TWD')}
+                          {formatCurrency(totalAmount, resolveCurrency(proposalCurrency))}
                         </div>
                       </div>
                       <div>
@@ -674,7 +699,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
                           {text.completed}
                         </div>
                         <div className="text-2xl font-bold text-green-600">
-                          {formatCurrency(completedAmount, proposalCurrency || 'TWD')}
+                          {formatCurrency(completedAmount, resolveCurrency(proposalCurrency))}
                         </div>
                       </div>
                       <div>
@@ -714,7 +739,7 @@ export function MilestoneManager({ proposalId, userRole, open, onOpenChange, pro
                           <div className="text-right flex flex-col items-end gap-2">
                             {getStatusBadge(milestone.status)}
                             <div className="text-xl font-bold text-blue-600">
-                              {formatCurrency(milestone.amount, milestone.currency)}
+                              {formatCurrency(milestone.amount, resolveCurrency(milestone.currency))}
                             </div>
                             
                             {/* 🔥 編輯/刪除按鈕 - 只在計劃未批准時顯示 */}

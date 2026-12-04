@@ -274,7 +274,7 @@ export default function AdminPage() {
     if (!adminLevel) return false;
 
     // SUPER_ADMIN 和 SUPERADMIN (舊版) 可以查看所有標籤
-    if (adminLevel === AdminLevel.SUPER_ADMIN || adminLevel === 'SUPERADMIN') return true;
+    if (adminLevel === AdminLevel.SUPER_ADMIN || String(adminLevel) === 'SUPERADMIN') return true;
 
     // ADMIN can view all tabs except bankAccounts, administrators, and walletReset
     if (adminLevel === AdminLevel.ADMIN) {
@@ -441,7 +441,7 @@ export default function AdminPage() {
 
           <div className="mt-6">
             <TabsContent value="dashboard" className="mt-0">
-              <AdminDashboard adminLevel={adminLevel} />
+              <AdminDashboard />
             </TabsContent>
 
             <TabsContent value="users" className="mt-0">
@@ -449,16 +449,16 @@ export default function AdminPage() {
                 {/* ❌ 已移除 QuickDepositHelper - 不再為 davidjosephilai1@outlook.com 提供值功能 */}
                 {/* ❌ 已移除 UserCreationHelper - 不再需要用戶檢查工具 */}
                 {/* ❌ 已移除 EnterpriseTestHelper - 不再需要 Enterprise 升級測試工具 */}
-                <AdminUsers adminLevel={adminLevel} />
+                <AdminUsers />
               </div>
             </TabsContent>
 
             <TabsContent value="projects" className="mt-0">
-              <AdminProjects adminLevel={adminLevel} />
+              <AdminProjects />
             </TabsContent>
 
             <TabsContent value="messages" className="mt-0">
-              <AdminMessages adminLevel={adminLevel} />
+              <AdminMessages />
             </TabsContent>
 
             <TabsContent value="withdrawals" className="mt-0">
@@ -476,7 +476,7 @@ export default function AdminPage() {
             </TabsContent>
 
             <TabsContent value="transactions" className="mt-0">
-              <AdminTransactions adminLevel={adminLevel} />
+              <AdminTransactions />
             </TabsContent>
 
             <TabsContent value="revenue" className="mt-0">
@@ -484,7 +484,7 @@ export default function AdminPage() {
             </TabsContent>
 
             <TabsContent value="bankAccounts" className="mt-0">
-              <AdminBankAccounts adminLevel={adminLevel} />
+              <AdminBankAccounts />
             </TabsContent>
 
             <TabsContent value="invoices" className="mt-0">

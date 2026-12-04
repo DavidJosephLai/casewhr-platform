@@ -38,9 +38,9 @@ window.addEventListener('error', (event) => {
     console.error('Error details:', event.message);
     
     // 清除所有緩存並重新加載
-    if ('caches' in window) {
-      caches.keys().then(keys => {
-        keys.forEach(key => caches.delete(key));
+    if (typeof window.caches !== 'undefined') {
+      window.caches.keys().then(keys => {
+        keys.forEach(key => window.caches.delete(key));
         console.log('✅ [App] Cache cleared due to Radix UI error, reloading...');
         window.location.reload();
       });
@@ -63,9 +63,9 @@ window.addEventListener('error', (event) => {
     console.error('Error details:', event.message);
     
     // Clear all caches and reload
-    if ('caches' in window) {
-      caches.keys().then(keys => {
-        keys.forEach(key => caches.delete(key));
+    if (typeof window.caches !== 'undefined') {
+      window.caches.keys().then(keys => {
+        keys.forEach(key => window.caches.delete(key));
         console.log('✅ [App] Cache cleared, reloading page...');
         window.location.reload();
       });
@@ -138,10 +138,10 @@ const GoogleOAuthTester = lazy(() => import('./components/GoogleOAuthTester'));
 const GoogleSearchConsoleVerifier = lazy(() => import('./components/GoogleSearchConsoleVerifier'));
 const EnvironmentCheck = lazy(() => import('./components/EnvironmentCheck'));
 const TransferDebug = lazy(() => import('./components/TransferDebug'));
-const AuthDiagnostic = lazy(() => import('./components/AuthDiagnostic'));
-const SimpleLoginTest = lazy(() => import('./components/SimpleLoginTest'));
-const FigmaEnvDiagnostic = lazy(() => import('./components/FigmaEnvDiagnostic'));
-const ECPayDiagnostic = lazy(() => import('./components/ECPayDiagnostic'));
+const AuthDiagnostic = lazy(() => import('./components/AuthDiagnostic').then(module => ({ default: module.AuthDiagnostic })));
+const SimpleLoginTest = lazy(() => import('./components/SimpleLoginTest').then(module => ({ default: module.SimpleLoginTest })));
+const FigmaEnvDiagnostic = lazy(() => import('./components/FigmaEnvDiagnostic').then(module => ({ default: module.FigmaEnvDiagnostic })));
+const ECPayDiagnostic = lazy(() => import('./components/ECPayDiagnostic').then(module => ({ default: module.ECPayDiagnostic })));
 const PayPalPlanCreator = lazy(() => import('./components/PayPalPlanCreator'));
 const SubscriptionGuarantee = lazy(() => import('./components/SubscriptionGuarantee'));
 const EmailManagementPage = lazy(() => import('./components/EmailManagementPage'));
@@ -1037,7 +1037,7 @@ function AppContent() {
             <DeepDataDiagnostic />
           </Suspense>
         </div>
-      ) : view === 'error-diagnostic' ? (
+      ) : view === 'error-diagnostic-page' ? (
         <div className="pt-20">
           <SEO title="Error Diagnostic" description="" keywords="" noindex />
           <Suspense fallback={<PageLoadingFallback />}>

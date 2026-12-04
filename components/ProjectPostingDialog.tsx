@@ -29,7 +29,7 @@ const categories = [
 
 export function ProjectPostingDialog({ open, onOpenChange, onSuccess }: ProjectPostingDialogProps) {
   const { language } = useLanguage();
-  const { user, session, accessToken } = useAuth();
+  const { user, accessToken } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -64,7 +64,7 @@ export function ProjectPostingDialog({ open, onOpenChange, onSuccess }: ProjectP
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!user || !session) {
+    if (!user || !accessToken) {
       toast.error(language === 'en' ? 'Please sign in to post a project' : '請登入以發布案件');
       return;
     }
@@ -77,7 +77,7 @@ export function ProjectPostingDialog({ open, onOpenChange, onSuccess }: ProjectP
     setLoading(true);
     try {
       // 🔧 DEV MODE: Prepare token for API call
-      let token = accessToken || session?.access_token || '';
+      let token = accessToken;
       if (token.startsWith('dev-user-') && user?.email && !token.includes('||')) {
         token = `${token}||${user.email}`;
       }

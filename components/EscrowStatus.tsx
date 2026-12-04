@@ -3,6 +3,7 @@ import { Badge } from "./ui/badge";
 import { CheckCircle2, Clock, XCircle, Lock, DollarSign, AlertCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../lib/LanguageContext";
+import { useAuth } from "../contexts/AuthContext";
 import { projectId } from "../utils/supabase/info";
 import { formatCurrencyAuto, type Currency } from "../lib/currency";
 
@@ -27,6 +28,7 @@ interface Escrow {
 
 export function EscrowStatus({ projectId: projectIdProp, onEscrowChange }: EscrowStatusProps) {
   const { language } = useLanguage();
+  const { accessToken } = useAuth();
   const [escrow, setEscrow] = useState<Escrow | null>(null);
   const [loading, setLoading] = useState(true);
   

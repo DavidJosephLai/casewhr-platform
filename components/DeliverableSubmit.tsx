@@ -29,6 +29,7 @@ interface DeliverableFile {
   file_size: number;
   file_type: string;
   download_url?: string;
+  signed_url?: string;
 }
 
 interface Deliverable {
@@ -455,8 +456,9 @@ export function DeliverableSubmit({
                               variant="ghost"
                               size="sm"
                               onClick={() => {
-                                if (file.signed_url) {
-                                  window.open(file.signed_url, '_blank');
+                                const downloadUrl = file.download_url || file.signed_url;
+                                if (downloadUrl) {
+                                  window.open(downloadUrl, '_blank');
                                 }
                               }}
                             >

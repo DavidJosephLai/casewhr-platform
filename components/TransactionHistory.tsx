@@ -499,7 +499,7 @@ export const TransactionHistory = memo(function TransactionHistory() {
             currentPage={currentPage}
             totalPages={Math.ceil(filteredTransactions.length / itemsPerPage)}
             onPageChange={setCurrentPage}
-            language={language}
+            language={language === 'en' ? 'en' : 'zh'}
           />
         )}
       </CardContent>

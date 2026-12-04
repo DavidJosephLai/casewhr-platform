@@ -28,7 +28,7 @@ export function LimitReachedDialog({
   const { limits } = useSubscription();
 
   // 使用傳入的參數或從 useSubscription 獲取
-  const currentPlan = currentPlanProp || (limits?.tier as 'free' | 'pro' | 'enterprise') || 'free';
+  const currentPlan = currentPlanProp || limits?.plan || 'free';
   const usage = usageProp ?? (limitType === 'project' ? limits?.usage?.projects ?? 0 : limits?.usage?.proposals ?? 0);
   const limit = limitProp ?? (limitType === 'project' ? limits?.limits?.projects ?? 0 : limits?.limits?.proposals ?? 0);
 

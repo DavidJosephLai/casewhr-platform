@@ -113,7 +113,7 @@ export function TalentCard({ talent, onViewProfile }: TalentCardProps) {
                 </h3>
                 {/* Verified Badge for Pro and Enterprise users */}
                 {(talent.subscription_plan === 'pro' || talent.subscription_plan === 'enterprise') && (
-                  <BadgeCheck className="h-5 w-5 text-blue-600 flex-shrink-0" title={language === 'en' ? 'Verified Professional' : '已認證專業人士'} />
+                  <BadgeCheck className="h-5 w-5 text-blue-600 flex-shrink-0" aria-label={language === 'en' ? 'Verified Professional' : '已認證專業人士'} />
                 )}
               </div>
               {/* Subscription badge in top right */}

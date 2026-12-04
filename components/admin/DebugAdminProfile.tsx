@@ -1,9 +1,17 @@
+import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLanguage } from '../../lib/LanguageContext';
 import { toast } from 'sonner';
 import { projectId } from '../../utils/supabase/info';
+import { AlertCircle, CheckCircle, Search, XCircle } from 'lucide-react';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Input } from '../ui/input';
 
 export function DebugAdminProfile() {
   const { accessToken } = useAuth();
+  const { language } = useLanguage();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);

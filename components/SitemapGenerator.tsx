@@ -3,7 +3,7 @@ import { useLanguage } from '../lib/LanguageContext';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { FileDown, CheckCircle, AlertCircle, Copy, ExternalLink, Check } from 'lucide-react';
-import { sitemapPages } from '../lib/seoConfig';
+import { sitemapPages } from '../lib/seoEnhanced';
 import { projectId } from '../utils/supabase/info';
 
 export function SitemapGenerator() {

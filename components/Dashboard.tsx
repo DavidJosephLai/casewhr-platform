@@ -71,6 +71,20 @@ interface DashboardProps {
   onTabChange?: () => void;
 }
 
+interface DashboardStats {
+  totalProjects: number;
+  activeProjects: number;
+  completedProjects: number;
+  balance: number;
+  unreadMessages: number;
+  totalProposals: number;
+  acceptedProposals: number;
+  subscription: { tier: string; status: string };
+  totalEarnings?: number;
+  pendingProposals?: number;
+  totalMilestones?: number;
+}
+
 export const Dashboard = memo(function Dashboard({ initialTab, onTabChange }: DashboardProps) {
   const { user, accessToken, profile } = useAuth();
   const { language } = useLanguage();
@@ -81,14 +95,18 @@ export const Dashboard = memo(function Dashboard({ initialTab, onTabChange }: Da
   const [showProfileDialog, setShowProfileDialog] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [isEnterpriseUser, setIsEnterpriseUser] = useState(false);
-  const [stats, setStats] = useState({
+  const [stats, setStats] = useState<DashboardStats>({
+    totalProjects: 0,
     activeProjects: 0,
     completedProjects: 0,
+    balance: 0,
+    unreadMessages: 0,
     totalEarnings: 0,
     pendingProposals: 0,
     totalMilestones: 0,
     totalProposals: 0,  // ✅ Add missing property
     acceptedProposals: 0,  // ✅ Add missing property
+    subscription: { tier: 'free', status: 'active' },
   });
   const [loading, setLoading] = useState(true);
   
@@ -301,7 +319,7 @@ export const Dashboard = memo(function Dashboard({ initialTab, onTabChange }: Da
       );
 
       if (response && response.ok) {
-        const data = await parseJsonResponse(response);
+        const data = await parseJsonResponse<DashboardStats>(response);
         console.log('[Dashboard] Stats loaded successfully:', data);
         setStats(data);
         
@@ -789,15 +807,15 @@ export const Dashboard = memo(function Dashboard({ initialTab, onTabChange }: Da
         </TabsContent>
 
         <TabsContent value="profile" className="space-y-6">
-          {console.log('📝 [Dashboard] Rendering Profile tab', { language, user: user?.id })}
+          {(console.log('📝 [Dashboard] Rendering Profile tab', { language, user: user?.id }), null)}
           
           {/* Password Management */}
           <PasswordManagement />
           
           {/* Brand Settings (Enterprise) */}
-          {console.log('🎨 [Dashboard] About to render BrandingSettings')}
+          {(console.log('🎨 [Dashboard] About to render BrandingSettings'), null)}
           <BrandingSettings language={language} />
-          {console.log('✅ [Dashboard] BrandingSettings rendered')}
+          {(console.log('✅ [Dashboard] BrandingSettings rendered'), null)}
           
           {/* Brand Preview */}
           <BrandPreview language={language} />

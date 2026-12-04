@@ -51,8 +51,7 @@ export function QuickAdminPanel() {
         console.log('🔄 [QuickAdmin] Token expired, refreshing session...');
         
         try {
-          const { createClient } = await import('../utils/supabase/client');
-          const supabase = createClient();
+          const { supabase } = await import('../utils/supabase/client');
           const { data: { session }, error } = await supabase.auth.refreshSession();
           
           if (error || !session?.access_token) {

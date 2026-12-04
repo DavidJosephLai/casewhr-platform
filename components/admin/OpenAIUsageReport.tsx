@@ -162,7 +162,7 @@ export function OpenAIUsageReport() {
                   </div>
                 </div>
               </div>
-            </Card>
+            </CardContent>
           </Card>
 
           {/* 功能使用位置 */}

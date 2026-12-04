@@ -119,7 +119,7 @@ export function FigmaEnvDiagnostic() {
     setTesting(false);
   };
 
-  const groupedResults = results.reduce((acc, result) => {
+  const groupedResults = results.reduce<Record<string, typeof results>>((acc, result) => {
     if (!acc[result.category]) {
       acc[result.category] = [];
     }

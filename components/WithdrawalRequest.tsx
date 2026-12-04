@@ -58,6 +58,7 @@ export const WithdrawalRequest = memo(function WithdrawalRequest() {
       description: 'Withdraw funds from your wallet',
       availableBalance: 'Available Balance',
       withdrawalAmount: 'Withdrawal Amount (USD)',
+      amount: 'Withdrawal Amount (USD)',
       enterAmount: 'Enter amount',
       withdrawalMethod: 'Withdrawal Method',
       selectMethod: 'Select withdrawal method',
@@ -67,6 +68,7 @@ export const WithdrawalRequest = memo(function WithdrawalRequest() {
       submitting: 'Submitting...',
       minimumAmount: 'Minimum withdrawal amount',
       insufficientBalance: 'Insufficient balance',
+      invalidAmount: 'Please enter a valid withdrawal amount',
       noMethods: 'No withdrawal methods found. Please add a bank account or PayPal first.',
       addMethod: 'Add Withdrawal Method',
       success: 'Withdrawal request submitted successfully',
@@ -123,7 +125,7 @@ export const WithdrawalRequest = memo(function WithdrawalRequest() {
     }
   }), [WITHDRAWAL_FEE_RATE]);
 
-  const t = content[language as keyof typeof content] || content.en;
+  const t = { ...content.en, ...content[language as keyof typeof content] };
 
   // ✅ Stabilize loadData with useCallback
   const loadData = useCallback(async () => {

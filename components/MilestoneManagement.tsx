@@ -22,12 +22,13 @@ import {
   ArrowRight,
   CheckCheck,
   MessageSquare,
-  Wallet
+  Wallet,
+  Play
 } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
-import { formatCurrency } from '../lib/currency';
+import { formatCurrency, type Currency } from '../lib/currency';
 import { toast } from 'sonner';
 import {
   Dialog,
@@ -47,6 +48,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from './ui/alert-dialog';
+
+const resolveCurrency = (currency: string | undefined): Currency => {
+  if (currency === 'USD' || currency === 'TWD' || currency === 'CNY') return currency;
+  return 'TWD';
+};
 
 interface Milestone {
   id: string;
@@ -706,8 +712,8 @@ export function MilestoneManagement({ proposal, isFreelancer, onUpdate }: Milest
               </CardTitle>
               <CardDescription>
                 {language === 'en' 
-                  ? `Budget: ${formatCurrency(proposal.proposed_budget, proposal.currency)} • Milestones Total: ${formatCurrency(totalAmount, proposal.currency)}`
-                  : `預算：${formatCurrency(proposal.proposed_budget, proposal.currency)} • 里程碑總：${formatCurrency(totalAmount, proposal.currency)}`
+                  ? `Budget: ${formatCurrency(proposal.proposed_budget, resolveCurrency(proposal.currency))} • Milestones Total: ${formatCurrency(totalAmount, resolveCurrency(proposal.currency))}`
+                  : `預算：${formatCurrency(proposal.proposed_budget, resolveCurrency(proposal.currency))} • 里程碑總：${formatCurrency(totalAmount, resolveCurrency(proposal.currency))}`
                 }
               </CardDescription>
             </div>
@@ -729,8 +735,8 @@ export function MilestoneManagement({ proposal, isFreelancer, onUpdate }: Milest
                 </p>
                 <p className="text-sm text-orange-700 mt-1">
                   {language === 'en' 
-                    ? `Milestone total must equal project budget. Difference: ${formatCurrency(Math.abs(totalAmount - proposal.proposed_budget), proposal.currency)}`
-                    : `里程碑總額必須等於項目預算。差異：${formatCurrency(Math.abs(totalAmount - proposal.proposed_budget), proposal.currency)}`
+                    ? `Milestone total must equal project budget. Difference: ${formatCurrency(Math.abs(totalAmount - proposal.proposed_budget), resolveCurrency(proposal.currency))}`
+                    : `里程碑總額必須等於項目預算。差異：${formatCurrency(Math.abs(totalAmount - proposal.proposed_budget), resolveCurrency(proposal.currency))}`
                   }
                 </p>
               </div>
@@ -784,7 +790,7 @@ export function MilestoneManagement({ proposal, isFreelancer, onUpdate }: Milest
                     <div className="flex flex-wrap gap-4 text-sm text-gray-600">
                       <div className="flex items-center gap-1">
                         <DollarSign className="h-4 w-4" />
-                        <span className="font-medium">{formatCurrency(milestone.amount, milestone.currency)}</span>
+                        <span className="font-medium">{formatCurrency(milestone.amount, resolveCurrency(milestone.currency))}</span>
                       </div>
                       {milestone.due_date && (
                         <div className="flex items-center gap-1">
@@ -1226,8 +1232,8 @@ export function MilestoneManagement({ proposal, isFreelancer, onUpdate }: Milest
               </p>
               <p className="text-sm text-blue-800 mt-1">
                 {language === 'en' 
-                  ? `${milestones.length} milestones • Total: ${formatCurrency(totalAmount, proposal.currency)}`
-                  : `${milestones.length} 個里程碑 • 總計：${formatCurrency(totalAmount, proposal.currency)}`
+                  ? `${milestones.length} milestones • Total: ${formatCurrency(totalAmount, resolveCurrency(proposal.currency))}`
+                  : `${milestones.length} 個里程碑 • 總計：${formatCurrency(totalAmount, resolveCurrency(proposal.currency))}`
                 }
               </p>
             </div>
@@ -1251,8 +1257,8 @@ export function MilestoneManagement({ proposal, isFreelancer, onUpdate }: Milest
             <DialogTitle>{language === 'en' ? 'Approve Milestone' : '批准里程碑'}</DialogTitle>
             <DialogDescription>
               {language === 'en' 
-                ? `Payment of ${formatCurrency(currentMilestone?.amount || 0, proposal.currency)} will be automatically released to the freelancer.`
-                : `將自動釋放 ${formatCurrency(currentMilestone?.amount || 0, proposal.currency)} 給接案者。`
+                ? `Payment of ${formatCurrency(currentMilestone?.amount || 0, resolveCurrency(proposal.currency))} will be automatically released to the freelancer.`
+                : `將自動釋放 ${formatCurrency(currentMilestone?.amount || 0, resolveCurrency(proposal.currency))} 給接案者。`
               }
             </DialogDescription>
           </DialogHeader>

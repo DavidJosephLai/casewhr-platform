@@ -44,7 +44,7 @@ export function MessageDialog({
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
-  const language = useLanguage();
+  const { language } = useLanguage();
 
   const t = {
     en: {

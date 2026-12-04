@@ -89,7 +89,8 @@ export function Hero() {
     scrollToSection('talents');
   };
 
-  const isPremium = profile?.subscription_tier === 'premium' || profile?.subscription_tier === 'vip';
+  const subscriptionTier = profile && 'subscription_tier' in profile ? profile.subscription_tier : undefined;
+  const isPremium = subscriptionTier === 'premium' || subscriptionTier === 'vip';
 
   return (
     <>

@@ -31,7 +31,7 @@ export function StartMessageDialog({
   const { accessToken, user } = useAuth();
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
-  const language = useLanguage();
+  const { language } = useLanguage();
 
   const t = {
     en: {
@@ -77,7 +77,7 @@ export function StartMessageDialog({
   };
 
   // 確保 translations 總是有值，回退到 en
-  const translations = t[language as keyof typeof t] || t.en;
+  const translations = t[language] || t.en;
 
   const handleSend = async () => {
     if (!message.trim() || !accessToken) return;

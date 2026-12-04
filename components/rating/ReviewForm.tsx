@@ -1,6 +1,12 @@
+import { useState } from "react";
 import { useLanguage } from "../../lib/LanguageContext";
+import { getTranslation } from "../../lib/translations";
 import { toast } from "sonner";
 import { projectId, publicAnonKey } from "../../utils/supabase/info";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
+import { Textarea } from "../ui/textarea";
+import { StarRating } from "./StarRating";
 
 interface ReviewFormProps {
   projectId: string;
@@ -11,7 +17,9 @@ interface ReviewFormProps {
 }
 
 export function ReviewForm({ projectId, recipientId, recipientType, recipientName, onSuccess }: ReviewFormProps) {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
+  const reviewTranslations = getTranslation(language).reviews;
+  const t = (key: Exclude<keyof typeof reviewTranslations, "form">) => reviewTranslations[key];
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);

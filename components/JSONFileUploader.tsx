@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { useLanguage } from '../lib/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner'; // ✅ 移除版本号
 import { projectId } from '../utils/supabase/info';
+import { AlertCircle, CheckCircle, Cloud, File, Loader2, Upload } from 'lucide-react';
 
 interface JSONFileUploaderProps {
   onUploadComplete?: (reportId: string) => void;
@@ -9,7 +11,7 @@ interface JSONFileUploaderProps {
 
 export function JSONFileUploader({ onUploadComplete }: JSONFileUploaderProps) {
   const { language } = useLanguage();
-  const { session } = useAuth();
+  const { accessToken } = useAuth();
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -121,7 +123,7 @@ export function JSONFileUploader({ onUploadComplete }: JSONFileUploaderProps) {
 
   // 上傳到雲端
   const handleUpload = async () => {
-    if (!session) {
+    if (!accessToken) {
       toast.error(t.errorNoSession);
       return;
     }
@@ -149,7 +151,7 @@ export function JSONFileUploader({ onUploadComplete }: JSONFileUploaderProps) {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${session.access_token}`,
+            'Authorization': `Bearer ${accessToken}`,
           },
           body: JSON.stringify({ reportData }),
         }
@@ -301,7 +303,7 @@ export function JSONFileUploader({ onUploadComplete }: JSONFileUploaderProps) {
       )}
 
       {/* Info Box */}
-      {!session && (
+      {!accessToken && (
         <div className="mt-4 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
           <div className="flex items-center gap-2 text-yellow-800">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />

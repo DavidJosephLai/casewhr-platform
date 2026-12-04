@@ -294,8 +294,8 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
       <SEO 
         title={`${getLocalizedField(post, 'title')} - CaseWHR Blog`}
         description={getLocalizedField(post, 'excerpt')}
-        canonicalUrl={`https://casewhr.com/blog/${post.slug}`}
-        ogImage={post.coverImage}
+        canonical={`https://casewhr.com/blog/${post.slug}`}
+        image={post.coverImage}
       />
 
       {/* 返回按鈕 */}

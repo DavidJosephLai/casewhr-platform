@@ -8,7 +8,7 @@ import { useLanguage } from '../lib/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { toast } from 'sonner';
-import { formatCurrency } from '../lib/currency';
+import { formatCurrency, type Currency } from '../lib/currency';
 import { StartConversationButton } from './StartConversationButton';
 import { MilestoneManager } from "./MilestoneManager";
 import { MilestonePlanReview } from "./MilestonePlanReview";
@@ -41,6 +41,11 @@ interface ProposalListDialogProps {
   onOpenChange: (open: boolean) => void;
   onProposalAccepted?: () => void;
 }
+
+const resolveCurrency = (currency: string | undefined): Currency => {
+  if (currency === 'USD' || currency === 'TWD' || currency === 'CNY') return currency;
+  return 'TWD';
+};
 
 export function ProposalListDialog({ project, open, onOpenChange, onProposalAccepted }: ProposalListDialogProps) {
   const { language } = useLanguage();
@@ -258,18 +263,18 @@ export function ProposalListDialog({ project, open, onOpenChange, onProposalAcce
               {errorData.required_amount && (
                 <div className="text-xs mt-2 bg-white/20 p-2 rounded">
                   {language === 'en' 
-                    ? `Required: ${formatCurrency(errorData.required_amount, errorData.currency, language)}`
-                    : `需要金額：${formatCurrency(errorData.required_amount, errorData.currency, language)}`
+                    ? `Required: ${formatCurrency(errorData.required_amount, errorData.currency)}`
+                    : `需要金額：${formatCurrency(errorData.required_amount, errorData.currency)}`
                   }
                   <br />
                   {language === 'en'
-                    ? `Available: ${formatCurrency(errorData.available_balance || 0, errorData.currency, language)}`
-                    : `可用餘額：${formatCurrency(errorData.available_balance || 0, errorData.currency, language)}`
+                    ? `Available: ${formatCurrency(errorData.available_balance || 0, errorData.currency)}`
+                    : `可用餘額：${formatCurrency(errorData.available_balance || 0, errorData.currency)}`
                   }
                   <br />
                   {language === 'en'
-                    ? `Shortfall: ${formatCurrency(errorData.shortfall_amount, errorData.currency, language)}`
-                    : `差額：${formatCurrency(errorData.shortfall_amount, errorData.currency, language)}`
+                    ? `Shortfall: ${formatCurrency(errorData.shortfall_amount, errorData.currency)}`
+                    : `差額：${formatCurrency(errorData.shortfall_amount, errorData.currency)}`
                   }
                 </div>
               )}
@@ -422,7 +427,8 @@ export function ProposalListDialog({ project, open, onOpenChange, onProposalAcce
       noProposals: '尚無提案',
       noProposalsDesc: '此項目尚未收到提案。',
       budget: '建議預算',
-      delivery: '交付時間',
+      deliveryTime: '交付時間',
+      submittedOn: '提交於',
       days: '天',
       coverLetter: '求職信',
       accept: '接受',
@@ -434,7 +440,7 @@ export function ProposalListDialog({ project, open, onOpenChange, onProposalAcce
     },
   };
 
-  const text = language === 'en' ? t.en : t.zh;
+  const text = { ...t.en, ...(language === 'en' ? {} : t.zh) };
 
   return (
     <>
@@ -487,7 +493,7 @@ export function ProposalListDialog({ project, open, onOpenChange, onProposalAcce
                         <div>
                           <p className="text-sm text-gray-500">{text.budget}</p>
                           <p className="font-medium">
-                            {formatCurrency(proposal.proposed_budget, proposal.currency || 'TWD')}
+                            {formatCurrency(proposal.proposed_budget, resolveCurrency(proposal.currency))}
                           </p>
                         </div>
                       </div>

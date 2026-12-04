@@ -421,7 +421,6 @@ export function TalentDetailDialog({
               onOpenChange(false);
               // 觸發打開發布項目對話框
               setTimeout(() => {
-                setView('postProject'); // ✅ 使用 setView
                 window.dispatchEvent(new CustomEvent('openPostProject', { 
                   detail: { prefilledFreelancerId: talent.id, freelancerName: talent.full_name }
                 }));

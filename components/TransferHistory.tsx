@@ -45,7 +45,7 @@ export function TransferHistory() {
     received: TransferRecord[];
   }>({ sent: [], received: [] });
 
-  const text = {
+  const translations = {
     en: {
       title: 'Transfer History',
       description: 'View your transfer history',
@@ -88,7 +88,8 @@ export function TransferHistory() {
       total: '总计',
       transferId: '转账 ID'
     }
-  }[language] || text.en;
+  };
+  const text = translations[language] || translations.en;
 
   useEffect(() => {
     fetchTransferHistory();

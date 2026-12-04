@@ -1,6 +1,10 @@
 import { Copy, CheckCircle2, AlertTriangle, Info, Edit, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useState } from 'react';
+import { Alert, AlertDescription } from './ui/alert';
+import { Badge } from './ui/badge';
+import { Button } from './ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 
 export function BrevoHinetDmarcGuide() {
   const [copied, setCopied] = useState(false);

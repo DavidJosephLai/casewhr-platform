@@ -223,7 +223,7 @@ export function SEO({
       if (!script) {
         script = document.createElement('script');
         script.id = id;
-        script.type = 'application/ld+json';
+        script.setAttribute('type', 'application/ld+json');
         document.head.appendChild(script);
       }
       script.textContent = JSON.stringify(schema);

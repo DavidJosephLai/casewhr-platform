@@ -290,7 +290,10 @@ export function AcceptedProposalDialog({ open, onOpenChange, proposal }: Accepte
                 </CardHeader>
                 <CardContent>
                   <p className="text-xl font-semibold text-green-600">
-                    {formatCurrency(proposal.proposed_budget, proposal.currency || 'TWD')}
+                    {formatCurrency(
+                      proposal.proposed_budget,
+                      proposal.currency === 'USD' || proposal.currency === 'CNY' ? proposal.currency : 'TWD'
+                    )}
                   </p>
                 </CardContent>
               </Card>

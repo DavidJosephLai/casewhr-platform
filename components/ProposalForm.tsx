@@ -233,7 +233,6 @@ export function ProposalForm({ project, open, onOpenChange, onSubmitted }: Propo
               {language === 'en' ? 'Currency' : language === 'zh-CN' ? '货币' : '貨幣'} *
             </Label>
             <CurrencySelector
-              id="currency"
               value={formData.currency}
               onChange={(currency) => setFormData({ ...formData, currency })}
             />

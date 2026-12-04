@@ -4,7 +4,7 @@
  */
 
 import { getExchangeRates } from './exchangeRate';
-import type { Language } from './LanguageContext';
+import type { Language } from './translations';
 
 // 支援的貨幣類型
 export type Currency = 'TWD' | 'USD' | 'CNY';

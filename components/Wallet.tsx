@@ -51,7 +51,7 @@ interface Wallet {
 interface Transaction {
   id: string;
   user_id: string;
-  type: 'deposit' | 'escrow' | 'release' | 'refund' | 'withdrawal';
+  type: 'deposit' | 'escrow' | 'release' | 'refund' | 'withdrawal' | 'subscription_revenue';
   amount: number;
   status: string;
   description: string;
@@ -66,7 +66,7 @@ interface WalletProps {
 // ✅ 優化：將組件重命名為內部組件
 function WalletComponent({ refreshKey }: WalletProps) {
   const { language } = useLanguage();
-  const { user, accessToken } = useAuth();
+  const { user, profile, accessToken } = useAuth();
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   // 🚀 優化：移除全局 loading，改用樂觀更新
@@ -77,7 +77,7 @@ function WalletComponent({ refreshKey }: WalletProps) {
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'ecpay' | 'paypal'>('ecpay');
   const [selectedCurrency, setSelectedCurrency] = useState<Currency>(getDefaultCurrency(language));
-  const { convertedAmount, getConvertedAmount, isLoading: rateLoading } = useExchangeRate();
+  const { rate: convertedAmount, loading: rateLoading } = useExchangeRate();
   const [showECPayDiagnostic, setShowECPayDiagnostic] = useState(false);
   const [showQuickGuide, setShowQuickGuide] = useState(false);
   
@@ -158,8 +158,8 @@ ${transactions.slice(0, 5).map((t, i) => `${i + 1}. ${t.type}: $${t.amount.toFix
       : { 'Authorization': `Bearer ${accessToken}` };
   };
   
-  const isClient = user?.profile?.is_client ?? (user?.profile?.account_type === 'client');
-  const isFreelancer = user?.profile?.is_freelancer ?? (user?.profile?.account_type === 'freelancer');
+  const isClient = profile?.is_client ?? (profile?.account_type === 'client');
+  const isFreelancer = profile?.is_freelancer ?? (profile?.account_type === 'freelancer');
 
   useEffect(() => {
     if (user?.id && accessToken) {

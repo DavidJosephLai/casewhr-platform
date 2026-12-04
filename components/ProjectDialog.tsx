@@ -12,7 +12,7 @@ import { Separator } from "./ui/separator";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Calendar, DollarSign, User, Clock, CheckCircle, XCircle, Loader2, AlertTriangle, Banknote, FileText, Send, Briefcase, AlertCircle } from "lucide-react";
 import { ProposalForm } from "./ProposalForm";
-import { ReviewForm } from "./rating/ReviewForm";
+import { ReviewForm } from "./ReviewForm";
 import { formatCurrency, getDefaultCurrency } from "../lib/currency";
 import {
   AlertDialog,
@@ -649,7 +649,6 @@ export function ProjectDialog({ project, open, onOpenChange, onUpdate }: Project
                       <div className="mt-4">
                         <EscrowStatus
                           projectId={project.id}
-                          language={language}
                         />
                       </div>
                       

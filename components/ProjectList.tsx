@@ -537,7 +537,7 @@ export const ProjectList = memo(function ProjectList({ clientId, refreshKey, sor
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={setCurrentPage}
-          language={language}
+          language={language === 'en' ? 'en' : 'zh'}
           sectionId="projects"
         />
       )}
