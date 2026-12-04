@@ -1,6 +1,10 @@
+import { useState } from 'react';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from "sonner";
+import { AlertCircle, CheckCircle2, Loader2, Trash2 } from 'lucide-react';
+import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 
 // Test client emails to clean up
 const TEST_CLIENT_EMAILS = [

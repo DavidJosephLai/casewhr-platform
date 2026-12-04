@@ -44,8 +44,9 @@ export class ErrorBoundary extends Component<Props, State> {
       if (!sessionStorage.getItem(reloadKey)) {
         sessionStorage.setItem(reloadKey, '1');
         console.warn('⚠️ [ErrorBoundary] Chunk load failed — clearing cache and reloading...');
-        if ('caches' in window) {
-          caches.keys().then(keys => keys.forEach(k => caches.delete(k))).finally(() => window.location.reload());
+        if (typeof window.caches !== 'undefined') {
+          const cacheStorage = window.caches;
+          cacheStorage.keys().then(keys => keys.forEach(k => cacheStorage.delete(k))).finally(() => window.location.reload());
         } else {
           window.location.reload();
         }

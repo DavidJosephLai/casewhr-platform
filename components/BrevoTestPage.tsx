@@ -6,9 +6,10 @@ import { Label } from './ui/label';
 import { Alert, AlertDescription } from './ui/alert';
 import { CheckCircle2, XCircle, Mail, Loader2, Server, Zap, Clock } from 'lucide-react';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
+import type { Language } from '../lib/translations';
 
 interface BrevoTestPageProps {
-  language: 'en' | 'zh';
+  language: Language;
 }
 
 export function BrevoTestPage({ language }: BrevoTestPageProps) {

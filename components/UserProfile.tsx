@@ -41,7 +41,7 @@ interface ProfileData {
 
 export function UserProfile({ open, onOpenChange }: UserProfileProps) {
   const { language } = useLanguage();
-  const { user, accessToken, refreshUser } = useAuth();
+  const { user, accessToken, refreshProfile } = useAuth();
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("profile");
   const [profileData, setProfileData] = useState({
@@ -272,7 +272,9 @@ export function UserProfile({ open, onOpenChange }: UserProfileProps) {
             skills: '',
             website: '',
             avatar_url: '',
-            language: 'en'
+            language: 'en',
+            category: undefined,
+            categories: []
           });
         } else {
           console.log('✅ [UserProfile] Profile loaded:', {
@@ -333,7 +335,9 @@ export function UserProfile({ open, onOpenChange }: UserProfileProps) {
           skills: '',
           website: '',
           avatar_url: '',
-          language: 'en'
+          language: 'en',
+          category: undefined,
+          categories: []
         });
       }
     } catch (error) {
@@ -455,6 +459,7 @@ export function UserProfile({ open, onOpenChange }: UserProfileProps) {
           ? profileData.categories[0] 
           : undefined, // ✅ 主要類別（第一個選擇的類別）
         categories: profileData.categories || [], // ✅ 所有選擇的類別
+        account_type: ['client'],
         updated_at: new Date().toISOString(),
       };
 
@@ -519,9 +524,9 @@ export function UserProfile({ open, onOpenChange }: UserProfileProps) {
       window.dispatchEvent(new CustomEvent('profileUpdated'));
 
       // Refresh user data in AuthContext to update profile everywhere
-      if (refreshUser) {
-        console.log('🔄 [UserProfile] Calling refreshUser()...');
-        await refreshUser();
+      if (refreshProfile) {
+        console.log('🔄 [UserProfile] Calling refreshProfile()...');
+        await refreshProfile();
       }
 
       // 🔧 只在保存成功後才關閉對話框

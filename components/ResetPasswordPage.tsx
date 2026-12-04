@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useLanguage } from '../lib/LanguageContext';
 import { supabase } from '../lib/supabase';
 import { toast } from 'sonner';
 import { Input } from './ui/input';

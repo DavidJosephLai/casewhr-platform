@@ -1,4 +1,4 @@
-import { Language } from './LanguageContext';
+import type { Language } from './translations';
 
 export interface PageSEO {
   title: string;

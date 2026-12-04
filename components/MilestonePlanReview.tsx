@@ -25,8 +25,13 @@ import {
   FileCheck,
   Clock
 } from "lucide-react";
-import { formatCurrency } from "../lib/currency";
+import { formatCurrency, getDefaultCurrency, type Currency } from "../lib/currency";
 import { StartMessageDialog } from "./StartMessageDialog";
+
+const resolveCurrency = (currency: string | undefined, fallback: Currency): Currency => {
+  if (currency === 'USD' || currency === 'TWD' || currency === 'CNY') return currency;
+  return fallback;
+};
 
 interface Milestone {
   id: string;
@@ -183,18 +188,18 @@ export function MilestonePlanReview({
               <div className="text-sm">{userMessage}</div>
               <div className="text-xs mt-2 bg-white/20 p-2 rounded">
                 {language === 'en' 
-                  ? `Required: ${formatCurrency(data.required_amount, data.currency, language)}`
-                  : `需要金額：${formatCurrency(data.required_amount, data.currency, language)}`
+                  ? `Required: ${formatCurrency(data.required_amount, data.currency)}`
+                  : `需要金額：${formatCurrency(data.required_amount, data.currency)}`
                 }
                 <br />
                 {language === 'en'
-                  ? `Available: ${formatCurrency(data.available_balance, data.currency, language)}`
-                  : `可用餘額：${formatCurrency(data.available_balance, data.currency, language)}`
+                  ? `Available: ${formatCurrency(data.available_balance, data.currency)}`
+                  : `可用餘額：${formatCurrency(data.available_balance, data.currency)}`
                 }
                 <br />
                 {language === 'en'
-                  ? `Shortfall: ${formatCurrency(data.shortfall_amount, data.currency, language)}`
-                  : `差額：${formatCurrency(data.shortfall_amount, data.currency, language)}`
+                  ? `Shortfall: ${formatCurrency(data.shortfall_amount, data.currency)}`
+                  : `差額：${formatCurrency(data.shortfall_amount, data.currency)}`
                 }
               </div>
             </div>,
@@ -243,13 +248,13 @@ export function MilestonePlanReview({
           </div>
           <div className="text-sm">
             {language === 'en'
-              ? `🔒 ${formatCurrency(data.escrow.amount, data.escrow.currency, language)} has been locked in escrow.`
-              : `🔒 已將 ${formatCurrency(data.escrow.amount, data.escrow.currency, language)} 鎖定於託管。`}
+              ? `🔒 ${formatCurrency(data.escrow.amount, data.escrow.currency)} has been locked in escrow.`
+              : `🔒 已將 ${formatCurrency(data.escrow.amount, data.escrow.currency)} 鎖定於託管。`}
           </div>
           <div className="text-xs text-gray-600 mt-1">
             {language === 'en'
-              ? `Available balance: ${formatCurrency(data.wallet.available_balance, data.escrow.currency, language)}`
-              : `可用餘額：${formatCurrency(data.wallet.available_balance, data.escrow.currency, language)}`}
+              ? `Available balance: ${formatCurrency(data.wallet.available_balance, data.escrow.currency)}`
+              : `可用餘額：${formatCurrency(data.wallet.available_balance, data.escrow.currency)}`}
           </div>
         </div>,
         { duration: 5000 }
@@ -532,7 +537,7 @@ export function MilestonePlanReview({
                         <span className="text-2xl font-bold">
                           {formatCurrency(
                             plan.total_amount,
-                            plan.milestones[0]?.currency || 'TWD'
+                            resolveCurrency(plan.milestones[0]?.currency, getDefaultCurrency(language))
                           )}
                         </span>
                         <span className="text-sm text-gray-500">
@@ -609,7 +614,7 @@ export function MilestonePlanReview({
                               <div>
                                 <p className="text-sm text-gray-500">{text.amount}</p>
                                 <p className="font-medium">
-                                  {formatCurrency(milestone.amount, milestone.currency || 'TWD')}
+                                  {formatCurrency(milestone.amount, resolveCurrency(milestone.currency, getDefaultCurrency(language)))}
                                 </p>
                               </div>
                             </div>
@@ -739,7 +744,7 @@ export function MilestonePlanReview({
                                 <p className="text-sm text-gray-600 mt-1">{milestone.description}</p>
                               </div>
                               <div className="flex items-center gap-4 text-sm text-gray-500 ml-4">
-                                <span>{formatCurrency(milestone.amount, milestone.currency || 'TWD')}</span>
+                                <span>{formatCurrency(milestone.amount, resolveCurrency(milestone.currency, getDefaultCurrency(language)))}</span>
                                 <span>{milestone.duration_days} {text.days}</span>
                               </div>
                             </div>

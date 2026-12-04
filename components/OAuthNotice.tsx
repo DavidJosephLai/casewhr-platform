@@ -3,7 +3,6 @@ import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { Button } from "./ui/button";
 import { X, KeyRound } from "lucide-react";
 import { useLanguage } from "../lib/LanguageContext";
-import { oauthConfig } from "../config/oauth";
 
 export function OAuthNotice() {
   const { language } = useLanguage();
@@ -24,8 +23,7 @@ export function OAuthNotice() {
     setDismissed(true);
   };
 
-  // Don't show notice if OAuth notice is disabled in config
-  if (!oauthConfig.showOAuthNotice || !visible || dismissed) return null;
+  if (!visible || dismissed) return null;
 
   return (
     <Alert className="border-blue-200 bg-blue-50 mb-6">

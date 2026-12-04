@@ -339,7 +339,7 @@ export const WithdrawalHistory = memo(function WithdrawalHistory() {
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
-              language={language}
+              language={language === 'en' ? 'en' : 'zh'}
             />
           </div>
         )}

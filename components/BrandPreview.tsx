@@ -339,7 +339,7 @@ export function BrandPreview({ language = 'en' }: BrandPreviewProps) {
                     />
                   </div>
                 )}
-                {!branding.logo_url && console.log('⚠️ [BrandPreview Email] No logo URL available')}
+                {!branding.logo_url ? (console.log('⚠️ [BrandPreview Email] No logo URL available'), null) : null}
                 <h2 className="text-2xl text-center">{t.emailSubject}</h2>
               </div>
               

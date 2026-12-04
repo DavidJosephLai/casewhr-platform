@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../lib/LanguageContext';
 import { JSONFileUploader } from './JSONFileUploader';
+import { Cloud, Download } from 'lucide-react';
 import { toast } from 'sonner'; // ✅ 移除版本号
 
 export function AISEOTestPage() {
-  const { session, user } = useAuth();
+  const { accessToken, user } = useAuth();
+  const { language } = useLanguage();
   const [currentTitle, setCurrentTitle] = useState('Test SEO Report');
   const [currentDescription, setCurrentDescription] = useState('This is a test SEO report description');
   const [currentKeywords, setCurrentKeywords] = useState('test, seo, report');
@@ -24,16 +28,16 @@ export function AISEOTestPage() {
             <div className="space-y-1 text-sm">
               <p>
                 <strong>登入狀態：</strong> 
-                {session ? (
+                {accessToken ? (
                   <span className="text-green-600 ml-2">✅ 已登入</span>
                 ) : (
                   <span className="text-red-600 ml-2">❌ 未登入</span>
                 )}
               </p>
-              {session && (
+              {accessToken && (
                 <>
                   <p><strong>用戶郵箱：</strong> {user?.email || 'N/A'}</p>
-                  <p><strong>Access Token：</strong> {session.access_token ? '✅ 存在' : '❌ 不存在'}</p>
+                  <p><strong>Access Token：</strong> {accessToken ? '✅ 存在' : '❌ 不存在'}</p>
                 </>
               )}
               <p>
@@ -87,7 +91,7 @@ export function AISEOTestPage() {
             <div className="space-y-1 text-sm">
               <p>
                 ✓ 需要登入：
-                {session ? (
+                {accessToken ? (
                   <span className="text-green-600 ml-2">✅ 已滿足</span>
                 ) : (
                   <span className="text-red-600 ml-2">❌ 未滿足（請先登入）</span>
@@ -106,7 +110,7 @@ export function AISEOTestPage() {
 
           {/* 實際的按鈕 */}
           <div className="flex gap-2 flex-wrap">
-            {session && (currentTitle || currentDescription) ? (
+            {accessToken && (currentTitle || currentDescription) ? (
               <button
                 onClick={() => {
                   toast.success('✅ 這就是「儲存到雲端」按鈕！點擊後會保存到雲端。');
@@ -119,7 +123,7 @@ export function AISEOTestPage() {
             ) : (
               <div className="text-gray-500 text-sm">
                 ⚠️ 按鈕未顯示，因為：
-                {!session && ' 您未登入'}
+                {!accessToken && ' 您未登入'}
                 {!currentTitle && !currentDescription && ' 您未填寫內容'}
               </div>
             )}
@@ -140,7 +144,7 @@ export function AISEOTestPage() {
         <div className="bg-white rounded-lg shadow-md p-6 mb-6">
           <h2 className="text-2xl mb-4">2️⃣ 測試「JSON 上傳器」</h2>
           
-          {!session ? (
+          {!accessToken ? (
             <div className="text-center py-8 text-gray-500">
               <Cloud className="w-12 h-12 mx-auto mb-3 opacity-50" />
               <p>❌ 請登入以使用 JSON 上傳功能</p>

@@ -1,5 +1,10 @@
 import { auth } from '../lib/supabase';
 import { toast } from 'sonner';
+import { useState } from 'react';
+import { Check, Circle, Copy, ExternalLink, XCircle } from 'lucide-react';
+import { useLanguage } from '../lib/LanguageContext';
+import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 
 export function GoogleOAuthTester() {
   const { language } = useLanguage();
@@ -49,7 +54,7 @@ export function GoogleOAuthTester() {
         },
         {
           label: 'Client ID',
-          value: '16224489255-24nkbhbdivbcrru3r48ci5hh70s9656o.apps.googleusercontent.com',
+          value: isEnglish ? 'Configured in Google Cloud Console.' : '請於 Google Cloud Console 設定。',
         },
       ],
     },
@@ -64,11 +69,11 @@ export function GoogleOAuthTester() {
       details: [
         {
           label: 'Client ID',
-          value: '16224489255-24nkbhbdivbcrru3r48ci5hh70s9656o.apps.googleusercontent.com',
+          value: isEnglish ? 'Configured in Google Cloud Console.' : '請於 Google Cloud Console 設定。',
         },
         {
           label: 'Client Secret',
-          value: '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',
+          value: isEnglish ? 'Stored securely in Supabase Auth; never expose it in browser code.' : '請安全存放於 Supabase Auth，勿暴露於瀏覽器程式碼。',
         },
       ],
     },

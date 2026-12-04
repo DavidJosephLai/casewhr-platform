@@ -107,6 +107,8 @@ interface Profile {
   categories?: string[]; // ✅ 新增：多個專業類別
 }
 
+type TalentResponse = Omit<Profile, 'id'> & { id?: string };
+
 export function TalentDirectory() {
   const { language } = useLanguage();
   const t = getTranslation(language as any).talent;
@@ -116,7 +118,7 @@ export function TalentDirectory() {
   const [showLoader, setShowLoader] = useState(false);
   const [tableNotFound, setTableNotFound] = useState(false);
   const [edgeFunctionError, setEdgeFunctionError] = useState(false);
-  const [talents, setTalents] = useState<Talent[]>([]);
+  const [talents, setTalents] = useState<Profile[]>([]);
   const [filteredTalents, setFilteredTalents] = useState<Profile[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -161,11 +163,14 @@ export function TalentDirectory() {
         throw new Error('Failed to fetch freelancers');
       }
 
-      const { freelancers } = await parseJsonResponse(response);
+      const { freelancers = [] } = await parseJsonResponse<{ freelancers?: TalentResponse[] }>(response);
       console.log('📊 [TalentDirectory] Loaded talents:', {
         count: freelancers?.length || 0,
       });
-      const normalized = (freelancers || []).map((t: any, i: number) => t.id ? t : { ...t, id: t.user_id || t.email || `talent-${i}` });
+      const normalized = freelancers.map((talent, i): Profile => ({
+        ...talent,
+        id: talent.id || talent.user_id || talent.email || `talent-${i}`,
+      }));
       setTalents(normalized);
       setFilteredTalents(normalized);
     } catch (error) {
@@ -829,7 +834,7 @@ export function TalentDirectory() {
           onPageChange={(page) => {
             setCurrentPage(page);
           }}
-          language={language}
+          language={language === 'en' ? 'en' : 'zh'}
           sectionId="talents"
         />
       )}

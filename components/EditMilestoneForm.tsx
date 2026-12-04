@@ -24,7 +24,9 @@ export function EditMilestoneForm({ milestone, onSuccess, onCancel }: EditMilest
     title: milestone.title,
     description: milestone.description,
     amount: milestone.amount.toString(),
-    dueDate: milestone.due_date?.split('T')[0] || '', // Convert ISO to YYYY-MM-DD
+    dueDate: 'due_date' in milestone && typeof milestone.due_date === 'string'
+      ? milestone.due_date.split('T')[0]
+      : '',
   });
   
   const [loading, setLoading] = useState(false);

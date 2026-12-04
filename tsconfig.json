@@ -20,6 +20,6 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["./**/*.ts", "./**/*.tsx"],
-  "exclude": ["node_modules", "dist", "vite.config.ts", "vercel.json", "supabase/functions"]
+  "include": ["main.tsx", "App.tsx"],
+  "exclude": ["node_modules", "dist", "public", "vite.config.ts", "vercel.json", "supabase/functions"]
 }

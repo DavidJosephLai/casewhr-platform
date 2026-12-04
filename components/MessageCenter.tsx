@@ -44,7 +44,7 @@ interface Conversation {
     freelancer_name: string;
     freelancer_avatar?: string;
   };
-  last_message?: string;
+  last_message?: string | { content?: string | null } | null;
   last_message_at?: string;
   unread_count_client: number;
   unread_count_freelancer: number;
@@ -358,9 +358,12 @@ export function MessageCenter({
     if (!searchQuery) return true;
     const other = getOtherParticipant(conv);
     const searchLower = searchQuery.toLowerCase();
+    const lastMessage = typeof conv.last_message === 'string'
+      ? conv.last_message
+      : conv.last_message?.content || '';
     return (
       other.name?.toLowerCase().includes(searchLower) ||
-      conv.last_message?.toLowerCase().includes(searchLower)
+      lastMessage.toLowerCase().includes(searchLower)
     );
   });
 
@@ -481,10 +484,9 @@ export function MessageCenter({
                               
                               <div className="flex items-center justify-between gap-2 mt-1">
                                 <p className="text-xs text-gray-600 truncate flex-1">
-                                  {typeof conv.last_message === 'string' 
-                                    ? (conv.last_message || t.noMessages)
-                                    : (conv.last_message?.content || t.noMessages)
-                                  }
+                                  {typeof conv.last_message === 'string'
+                                    ? conv.last_message || t.noMessages
+                                    : conv.last_message?.content || t.noMessages}
                                 </p>
                                 {unreadCount > 0 && (
                                   <Badge className="bg-blue-600 text-white text-xs px-1.5 py-0 min-w-[20px] h-5 flex items-center justify-center">

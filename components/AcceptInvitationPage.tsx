@@ -1,7 +1,13 @@
-import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { CheckCircle2, XCircle, Loader2, LogIn, Mail } from 'lucide-react';
 import { toast } from 'sonner';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { supabase } from '../lib/supabase';
+import { useLanguage } from '../lib/LanguageContext';
+import { useView } from '../contexts/ViewContext';
+import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 
 interface AcceptInvitationPageProps {
   language?: 'en' | 'zh' | 'zh-TW' | 'zh-CN';
@@ -9,12 +15,14 @@ interface AcceptInvitationPageProps {
 
 export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPageProps) {
   const { setLanguage } = useLanguage();
+  const { setView } = useView();
   const [inviteId, setInviteId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [status, setStatus] = useState<'pending' | 'success' | 'error' | 'not-found'>('pending');
   const [invitation, setInvitation] = useState<any>(null);
   const [error, setError] = useState<string>('');
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
   
   // 登入表單狀態
   const [email, setEmail] = useState('');
@@ -126,6 +134,13 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
 
   const t = translations[language];
 
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, currentSession) => {
+      setSession(currentSession);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
   // 從 URL 參數獲取 inviteId
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -177,9 +192,8 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
       try {
         // 🔥 重要：現在所有 API 都需要真實的 access token
         // 如果用戶未登入，我們使用 publicAnonKey 作為後備
-        const authHeader = supabase.auth.session() 
-          ? `Bearer ${supabase.auth.session()?.access_token}` 
-          : `Bearer ${publicAnonKey}`;
+        const { data: { session: currentSession } } = await supabase.auth.getSession();
+        const authHeader = `Bearer ${currentSession?.access_token || publicAnonKey}`;
         
         console.log('🔑 [AcceptInvitation] Loading invitation from API (fallback for old links)');
         
@@ -214,16 +228,16 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
 
   // 當用戶已登入且邀請已載入時，檢查是否為正確的用戶
   useEffect(() => {
-    if (supabase.auth.session() && invitation && !processing && status === 'pending') {
+    if (session && invitation && !processing && status === 'pending') {
       // 檢查是否為正確的郵箱
-      if (supabase.auth.session()?.user.email !== invitation.email) {
+      if (session.user.email !== invitation.email) {
         setStatus('error');
         setError(t.wrongEmail);
         toast.error(t.wrongEmail);
         return;
       }
     }
-  }, [supabase.auth.session(), invitation, processing, status, t.wrongEmail]);
+  }, [session, invitation, processing, status, t.wrongEmail]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -247,7 +261,7 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
 
       if (data.session) {
         // 登入成功，調用 AuthContext 的 signIn 來更新狀態
-        setLanguage(language);
+        setLanguage(language === 'zh' ? 'zh-TW' : language);
         
         toast.success(language === 'en' ? 'Signed in successfully!' : '登入成功！');
         
@@ -262,7 +276,8 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
   };
 
   const handleAcceptInvitation = async () => {
-    if (!inviteId || !supabase.auth.session()) {
+    const { data: { session: currentSession } } = await supabase.auth.getSession();
+    if (!inviteId || !currentSession) {
       toast.error(language === 'en' ? 'Please sign in first' : '請先登入');
       return;
     }
@@ -286,7 +301,7 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
         {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${supabase.auth.session()?.access_token}`,
+            'Authorization': `Bearer ${currentSession.access_token}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(requestBody),
@@ -331,7 +346,7 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
     }
   };
 
-  if (loading) {
+  if (loading || session === undefined) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-white">
         <Card className="w-full max-w-md">
@@ -391,7 +406,7 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
   }
 
   // 需要登入
-  if (!supabase.auth.session() && invitation) {
+  if (!session && invitation) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-white p-4">
         <Card className="w-full max-w-md">
@@ -472,7 +487,7 @@ export function AcceptInvitationPage({ language = 'en' }: AcceptInvitationPagePr
   }
 
   // 已登入，顯示接受邀請按鈕
-  if (supabase.auth.session() && invitation && status === 'pending') {
+  if (session && invitation && status === 'pending') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-white p-4">
         <Card className="w-full max-w-md">

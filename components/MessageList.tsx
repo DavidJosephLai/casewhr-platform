@@ -238,7 +238,7 @@ export const MessageList = memo(function MessageList() {
                   currentPage={currentPage}
                   totalPages={Math.ceil(conversations.length / itemsPerPage)}
                   onPageChange={setCurrentPage}
-                  language={language}
+                  language={language === 'en' ? 'en' : 'zh'}
                 />
               )}
             </div>

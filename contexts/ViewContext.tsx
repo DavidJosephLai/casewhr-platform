@@ -1,6 +1,62 @@
 import { createContext, useContext, useState, ReactNode, useMemo, useCallback, useEffect } from 'react';
 
-type ViewType = 'home' | 'dashboard' | 'pricing' | 'admin' | 'brevo-test' | 'email-test' | 'env-check' | 'email-management' | 'email-integration' | 'stripe-env-check' | 'accept-invitation' | 'auth-callback' | 'reset-password' | 'auth-verify' | 'privacy-policy' | 'cookies-policy' | 'disclaimer' | 'about' | 'cases' | 'terms-of-service' | 'google-dns-verifier' | 'sla-documentation' | 'api-documentation' | 'auth-diagnostic' | 'simple-login-test' | 'figma-env-diagnostic' | 'ecpay-diagnostic' | 'google-oauth-test' | 'ai-seo' | 'ai-seo-test' | 'public-seo-report' | 'ai-seo-diagnostic' | 'keyword-research-test' | 'keyword-deployment-check' | 'openai-key-guide' | 'data-sync-diagnostic' | 'deep-data-diagnostic' | 'transfer-debug' | 'seo-content' | 'wismachion' | 'wismachion-storage-fix' | 'blog' | 'blog-post' | 'blog-admin' | 'edge-function-diagnostic' | 'error-diagnostic-page' | 'logo-debugger' | 'logo-setup' | 'paypal-plan-creator' | 'subscription-guarantee' | 'enterprise-logo-diagnostic' | 'talent-pool' | 'freelancer-profile';
+type ViewType =
+  | 'home'
+  | 'dashboard'
+  | 'pricing'
+  | 'admin'
+  | 'brevo-test'
+  | 'email-test'
+  | 'env-check'
+  | 'email-management'
+  | 'email-integration'
+  | 'stripe-env-check'
+  | 'accept-invitation'
+  | 'auth-callback'
+  | 'reset-password'
+  | 'auth-verify'
+  | 'privacy-policy'
+  | 'cookies-policy'
+  | 'disclaimer'
+  | 'about'
+  | 'cases'
+  | 'terms-of-service'
+  | 'google-dns-verifier'
+  | 'sla-documentation'
+  | 'api-documentation'
+  | 'auth-diagnostic'
+  | 'simple-login-test'
+  | 'figma-env-diagnostic'
+  | 'ecpay-diagnostic'
+  | 'google-oauth-test'
+  | 'ai-seo'
+  | 'ai-seo-test'
+  | 'public-seo-report'
+  | 'ai-seo-diagnostic'
+  | 'keyword-research-test'
+  | 'keyword-deployment-check'
+  | 'openai-key-guide'
+  | 'data-sync-diagnostic'
+  | 'deep-data-diagnostic'
+  | 'transfer-debug'
+  | 'seo-content'
+  | 'seo-management'
+  | 'video-ai-processor'
+  | 'portfolio-manager'
+  | 'wismachion'
+  | 'wismachion-storage-fix'
+  | 'blog'
+  | 'blog-post'
+  | 'blog-admin'
+  | 'edge-function-diagnostic'
+  | 'error-diagnostic-page'
+  | 'logo-debugger'
+  | 'logo-setup'
+  | 'paypal-plan-creator'
+  | 'subscription-guarantee'
+  | 'enterprise-logo-diagnostic'
+  | 'talent-pool'
+  | 'freelancer-profile';
 
 interface ViewContextType {
   view: ViewType;
@@ -61,7 +117,8 @@ export function ViewProvider({ children }: { children: ReactNode }) {
           'ai-seo', 'ai-seo-test', 'public-seo-report', 'ai-seo-diagnostic',
           'keyword-research-test', 'keyword-deployment-check', 'openai-key-guide',
           'data-sync-diagnostic', 'deep-data-diagnostic', 'transfer-debug',
-          'seo-content', 'wismachion', 'wismachion-storage-fix', 'blog', 'blog-post', 'blog-admin',
+          'seo-content', 'seo-management', 'video-ai-processor', 'portfolio-manager',
+          'wismachion', 'wismachion-storage-fix', 'blog', 'blog-post', 'blog-admin',
           'edge-function-diagnostic', 'error-diagnostic-page', 'logo-debugger',
           'logo-setup', 'paypal-plan-creator', 'subscription-guarantee',
           'enterprise-logo-diagnostic', 'talent-pool', 'freelancer-profile'
@@ -154,6 +211,9 @@ export function ViewProvider({ children }: { children: ReactNode }) {
         'figma-env-diagnostic': 'figma-env-diagnostic',
         'ecpay-diagnostic': 'ecpay-diagnostic',
         'google-oauth-test': 'google-oauth-test',
+        'seo-management': 'seo-management',
+        'video-ai-processor': 'video-ai-processor',
+        'portfolio-manager': 'portfolio-manager',
         'ai-seo': 'ai-seo',
         'ai-seo-test': 'ai-seo-test',
         'public-seo-report': 'public-seo-report',

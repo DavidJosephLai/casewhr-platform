@@ -27,7 +27,7 @@ export default function KVStoreDiagnostic() {
     byPrefix: {} as Record<string, number>,
   });
 
-  const { session } = useAuth();
+  const { accessToken } = useAuth();
 
   const diagnose = async () => {
     setIsLoading(true);
@@ -37,13 +37,13 @@ export default function KVStoreDiagnostic() {
       console.log('🔍 [診斷] 開始檢查 KV Store...');
       
       // 測試 API 連接 - 先嘗試用戶專屬的報告
-      if (session?.access_token) {
+      if (accessToken) {
         console.log('📡 [診斷] 嘗試載入用戶專屬報告...');
         try {
           const reportsUrl = `https://${projectId}.supabase.co/functions/v1/make-server-215f78a5/ai/reports`;
           const reportsResponse = await fetch(reportsUrl, {
             headers: {
-              'Authorization': `Bearer ${session.access_token}`,
+              'Authorization': `Bearer ${accessToken}`,
             },
           });
 

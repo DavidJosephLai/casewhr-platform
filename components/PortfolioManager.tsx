@@ -78,7 +78,7 @@ export default function PortfolioManager() {
       if (!accessToken) {
         console.log('⚠️ [PortfolioManager] No access token, skipping portfolio load');
         toast.error(language === 'en' ? 'Please login first' : '請先登入');
-        setView('login');
+        window.dispatchEvent(new CustomEvent('openAuthDialog', { detail: 'login' }));
         return;
       }
 

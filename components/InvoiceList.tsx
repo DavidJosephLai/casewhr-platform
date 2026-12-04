@@ -2,6 +2,13 @@ import { projectId } from "../utils/supabase/info";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Pagination } from "./Pagination";
+import { useEffect, useState } from "react";
+import { Download, Eye, FileText, Loader2, Receipt } from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
+import { useLanguage } from "../lib/LanguageContext";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 
 interface Invoice {
   id: string;
@@ -323,7 +330,7 @@ export function InvoiceList() {
                   currentPage={currentPage}
                   totalPages={totalPages}
                   onPageChange={setCurrentPage}
-                  language={language}
+                  language={language === 'en' ? 'en' : 'zh'}
                 />
               )}
             </div>

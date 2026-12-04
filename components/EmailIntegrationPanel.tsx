@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Send, Mail, TrendingUp, Target, Bell, MessageCircle, Users, BarChart3 } from 'lucide-react';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
+import type { Language } from '../lib/translations';
 
 interface EmailIntegrationPanelProps {
-  language: 'en' | 'zh';
+  language: Language;
 }
 
 export function EmailIntegrationPanel({ language }: EmailIntegrationPanelProps) {
@@ -255,7 +256,7 @@ export function EmailIntegrationPanel({ language }: EmailIntegrationPanelProps) 
             sending={sending}
             buttonText={sending ? content.sending : content.send}
             emailPlaceholder={content.emailPlaceholder}
-            language={language}
+            language={language === 'en' ? 'en' : 'zh'}
           />
         ))}
       </div>
